@@ -85,12 +85,27 @@ def main():
     info = sess.open()
     print("OPEN:", info)
 
+    from seller import SellerAgent, SellerTerms
+    seller_agent = SellerAgent(SellerTerms(service="btc-price-feed", price_usd=0.10,
+                               min_cap_usd=0.35, payee=seller.address,
+                               merchant_name="Tickrail"), registry, w3)
+
+    # buyer asks for the resource BEFORE paying -> gated with 402 + terms
+    pre = seller_agent.request("btc-price-feed")
+    print("PRE-PAY REQUEST:", pre["status"], pre.get("message"))
+    assert pre["status"] == 402, "seller must gate unpaid requests"
+
     results = []
     for i in range(3):
         r = sess.tick()
         results.append(r)
         print(f"TICK {i+1}:", r)
         assert r["status"] == "settled", f"tick {i+1} failed: {r}"
+        # buyer retries with the settled tick -> seller verifies on-chain, then serves
+        got = seller_agent.request("btc-price-feed",
+                                   {"meter_id": sess.meter_id, "auth_hash": bytes.fromhex(r["auth_hash"])})
+        print(f"PAID REQUEST {i+1}: status={got['status']} body={got.get('body')}")
+        assert got["status"] == 200, f"seller refused verified tick {i+1}: {got}"
         time.sleep(0.3)
 
     # ---- audit reconciliation: events == registry == balances ----
@@ -149,9 +164,21 @@ def main():
     except Exception as e:
         print("ATTACK wrong-signer rejected:", str(e)[:120])
 
+    # (d) seller-side claim replay: buyer re-presents tick-3's receipt -> 402, no new resource
+    replay_claim = {"meter_id": sess.meter_id,
+                    "auth_hash": bytes.fromhex(results[-1]["auth_hash"])}
+    dup = seller_agent.request("btc-price-feed", replay_claim)
+    print("SELLER replay claim:", dup["status"], dup.get("message"))
+    assert dup["status"] == 402, "seller must refuse replayed tick claims"
+
+    rec = seller_agent.reconcile(sess.meter_id)
+    print("SELLER RECONCILE:", rec)
+    assert rec["consistent"], f"seller delivery != chain ticks: {rec}"
+
     print("E2E SUMMARY:", json.dumps({
         "ticks_settled": 3, "spent_raw": spent, "cap_raw": m[7],
-        "attacks_blocked": ["over-cap", "replay", "wrong-signer"],
+        "attacks_blocked": ["over-cap", "replay", "wrong-signer", "seller-claim-replay"],
+        "seller_delivered": len(seller_agent.delivered),
         "registry": registry.address, "usdc": usdc.address,
         "audit_ok": True}))
     anvil.terminate()
