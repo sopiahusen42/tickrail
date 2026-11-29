@@ -2,6 +2,11 @@
 
 > **Track 2 · Agent Payments & A2A Settlement** · built on the official **HSP Agentic Payment** MCP.
 > *HSP broadcasts. The chain guarantees.*
+>
+> **Status: LIVE on HSK Chain Testnet (chainId 133).** Registry
+> `0xAD4a75ac13FD1bff4cd54aE1F168E4Dc25ae1501`, demo token `0xaf50eFc707E40458929D58a67F708B2bC717dD05` —
+> both **verified with public source** on the explorer. Three ticks settled on-chain, three attacks
+> rejected by the chain itself, three-way audit reconciled → `docs/TESTNET_TRANSCRIPT.txt`.
 
 Agents today pay each other one invoice at a time. But agents don't consume invoices — they
 consume **streams of micro-services**: a price tick, a scraped page, a rented GPU minute, a
