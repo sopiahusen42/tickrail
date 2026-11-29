@@ -95,15 +95,9 @@ EIP-712 / Permit2, anvil, Circle USDC (Sepolia during the hackathon, HSK Chain a
 
 ## Links
 
-- Repo: `<GITHUB_REPO_URL>`  ← fill after push
-- **Public code archive (no login needed).** Frozen at commit `9bd63d3`, sha256-verified after
-  re-download, and the bundle cloned back to prove the history is intact:
-  - `https://x0.at/8Zfc.bundle` — `git bundle` of all 7 commits:
-    `git clone https://x0.at/8Zfc.bundle tickrail` → real repo, `master` == `9bd63d3`
-  - `https://x0.at/f5Lu.zip` — full working tree, 99 files
-  - `https://x0.at/QI2P.gz` — same tree as tar.gz
-  - `https://x0.at/d2JV.gif` — demo GIF (10 frames, rendered from the live testnet transcript)
-  No `.secrets/`, no key material in any of them (`git log --all -- .secrets` is empty).
+- **Repo (public): https://github.com/sopiahusen42/tickrail**
+- Mirror archive (no-login fallback, frozen at `9bd63d3`, sha256-verified):
+  `https://x0.at/8Zfc.bundle` (`git clone` → real repo) · `https://x0.at/f5Lu.zip` · `https://x0.at/QI2P.gz`
 - Registry (verified): `https://testnet-explorer.hskchain.net/address/0xAD4a75ac13FD1bff4cd54aE1F168E4Dc25ae1501`
 - Deploy tx: `https://testnet-explorer.hskchain.net/tx/0x04730962c87cfeb4fca04b365b62033e1696ab995cd5044dcb67625009944037`
 - Demo token (verified): `https://testnet-explorer.hskchain.net/address/0xaf50eFc707E40458929D58a67F708B2bC717dD05`
