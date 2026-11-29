@@ -1,5 +1,7 @@
 # Tickrail — metered, verifiable agent-to-agent settlement on HSK Chain
 
+[![ci](https://github.com/sopiahusen42/tickrail/actions/workflows/ci.yml/badge.svg)](https://github.com/sopiahusen42/tickrail/actions/workflows/ci.yml)
+
 > **Track 2 · Agent Payments & A2A Settlement** · built on the official **HSP Agentic Payment** MCP.
 > *HSP broadcasts. The chain guarantees.*
 >
@@ -102,13 +104,18 @@ export TICKRAIL_HSP_MODE=real
 
 ## Deployment status
 
-- **E2E + unit tests**: this repo, reproducible (`agent/e2e.py`, `forge test`).
-- **HSK Chain Testnet (133)**: registry deploy script `script/deploy_hsk.sh`;
-  awaiting 1 HSK testnet gas from `https://faucet.hsk.xyz` (reCAPTCHA-gated, one-time human click).
-- **HSK Chain Mainnet (177)**: post-hackathon per the rules ("Winning teams must deploy
-  their projects on HSK Chain mainnet to claim a prize"); the contract is chain-agnostic —
-  it pins the *token* domain (`tokenChainId`) separately from the registry's own chain,
-  so the same registry audits USDC on Sepolia, HSK Chain, Base, Arbitrum or BSC.
+- **E2E + unit tests**: this repo, reproducible (`agent/e2e.py`, `forge test`), green on
+  every push via GitHub Actions.
+- **HSK Chain Testnet (133)**: **DEPLOYED & VERIFIED** — registry
+  `0xAD4a75ac13FD1bff4cd54aE1F168E4Dc25ae1501`, token `0xaf50eFc707E40458929D58a67F708B2bC717dD05`;
+  live E2E settled 3 ticks on-chain and blocked 3 attacks (`docs/TESTNET_TRANSCRIPT.txt`).
+  `script/deploy_hsk.sh` reproduces the deploy.
+- **HSK Chain Mainnet (177)**: `script/deploy_mainnet.sh` is ready — same bytecode, guarded
+  preflight (refuses unless RPC answers 177, requires `CONFIRM=mainnet`, estimates ~0.00063
+  HSK gas). The testnet faucet is testnet-only, so mainnet needs a funded deployer; per the
+  rules this happens for prize claim. The contract is chain-agnostic — it pins the *token*
+  domain (`tokenChainId`) separately from the registry's own chain, so the same registry
+  audits USDC on Sepolia, HSK Chain, Base, Arbitrum or BSC.
 
 ## Security note
 

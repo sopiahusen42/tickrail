@@ -83,9 +83,12 @@ env var (`TICKRAIL_HSP_MODE=real`); no gateway response has been fabricated anyw
 | EIP-3009 stand-in token | `0xaf50eFc707E40458929D58a67F708B2bC717dD05` | verified, ctor arg `0x85` |
 
 `script/deploy_hsk.sh` reproduces the deploy (preflight: chain id, gas balance, live gas price).
-Per the organizer rules, mainnet (177) deployment follows for prize claim; the registry is
-chain-agnostic by design — the EIP-712 domain is pinned to the *token* chain, so the same
-bytecode audits HSK Chain mainnet USDC without modification.
+Per the organizer rules, mainnet (177) deployment follows for prize claim —
+`script/deploy_mainnet.sh` is ready and guarded (refuses unless the RPC answers chainId 177,
+requires `CONFIRM=mainnet`, est. ~0.00063 HSK gas; testnet faucet cannot fund it, so the
+deployer needs real HSK). The registry is chain-agnostic by design — the EIP-712 domain is
+pinned to the *token* chain, so the same bytecode audits HSK Chain mainnet USDC without
+modification.
 
 ## Tech stack
 
