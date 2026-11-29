@@ -69,6 +69,7 @@ def main():
     sess = TickSession(payer, registry, registry.address, terms, w3,
                        approvals=ApprovalGate(auto=True), poll_s=0.2,
                        fast_mock=True, hsp=mock_hsp)
+    sess.token = usdc   # guide §5: real balance check before signing
 
     # gateway broadcast: mock 'submit' really executes transferWithAuthorization
     def broadcaster(o, sig_hex):

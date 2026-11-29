@@ -12,6 +12,7 @@ approval gates before sign and before submit (guide §7).
 from __future__ import annotations
 import json, time
 from dataclasses import dataclass
+from datetime import datetime
 
 from signer import sign_eip712, split_sig
 from hsp_client import hsp_client
@@ -50,6 +51,7 @@ class TickSession:
         self.w3 = w3
         self.gate = approvals or ApprovalGate(auto=fast_mock)
         self.poll_s = poll_s
+        self.token = None          # optional EIP-3009 token contract handle (balance gate)
         self.flow_id = None
         self.payment_request_id = None
         self.meter_id = None
@@ -99,8 +101,26 @@ class TickSession:
         q = self.hsp.prepare_payment(self.flow_id, self.payer.address, protocol="eip3009")
         raw = int(q["token_total_raw"])
 
+        # 1b. quote validity window (guide §7: never sign an expired quote)
+        exp = q.get("quote_expires_at") or "0"
+        try:
+            if isinstance(exp, str) and not exp.isdigit():
+                exp_i = int(datetime.strptime(exp, "%Y-%m-%dT%H:%M:%SZ").timestamp())
+            else:
+                exp_i = int(exp)
+        except Exception:
+            exp_i = 0
+        if exp_i and time.time() > exp_i:
+            return {"status": "quote-expired-retry"}
+
         # 2. balance check BEFORE signing (guide §5)
         #    (token balance read happens via w3 in caller context; keep it here)
+        if self.token is not None:
+            bal = self.token.functions.balanceOf(self.payer.address).call()
+            if bal < raw:
+                return {"status": "underfunded",
+                        "balance_raw": bal, "needed_raw": raw,
+                        "hint": "ask the team to fund the payer wallet manually (guide §5)"}
         if self.gate("sign", {"pay_to": q["pay_to"], "payer": self.payer.address,
                               "token_total_raw": q["token_total_raw"]}):
             sig = sign_eip712(self.payer, q["eip712"])

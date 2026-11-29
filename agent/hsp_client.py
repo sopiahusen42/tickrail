@@ -233,7 +233,7 @@ class MockHsp:
                         "toTimestamp": str(now + 600), "mnemonic": f"tick-{self._ticks.get(flow_id,0)+1}"}},
             "cart_hash": hashlib.sha256(json.dumps(o.cart, sort_keys=True).encode()).hexdigest(),
             "token_total_raw": str(raw),
-            "quote_expires_at": now + 300,
+            "quote_expires_at": time.strftime("%Y-%m-%dT%H:%M:%SZ", time.gmtime(now + 300)),
             "pay_to": o.pay_to, "payer": payer,
             "payment_request_id": o.payment_request_id,
             "payment_payload": {"payload": {"signature": ""}},
