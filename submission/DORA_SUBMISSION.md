@@ -49,13 +49,21 @@ reconcile delivered-resources against on-chain ticks and token balances at any t
 gateway transaction hash (`payment.tx_signature`) — to the verified tick, giving both
 agents and the platform a tamper-evident audit trail per engagement.
 
-**Demo (recorded, reproducible):** `agent/e2e.py` boots anvil, deploys the registry and an
-EIP-3009 token stand-in, negotiates terms A2A (402 before payment), runs three ticks
-through the full HSP tool sequence with the guide's approval gates and balance checks,
-then executes an attack suite — over-cap, verbatim replay, wrong-signer forgery, and
-seller receipt-replay — all four rejected, and a three-way audit (chain events ==
-registry ledger == token balances) reconciles exactly. 16 Foundry unit tests cover the
-same invariants plus Permit2 and permission cases.
+**Demo (recorded, reproducible — and running on a real chain):** two transcripts are in the repo.
+
+- `agent/e2e_testnet.py` → **live HSK Chain Testnet (chainId 133)**, `docs/TESTNET_TRANSCRIPT.txt`.
+  Registry `0xAD4a75ac13FD1bff4cd54aE1F168E4Dc25ae1501` and EIP-3009 stand-in
+  `0xaf50eFc707E40458929D58a67F708B2bC717dD05`, **both verified with public source on the
+  explorer**. Three ticks through the full HSP sequence, nine real transactions, a three-way
+  audit (`token events(AuthorizationUsed)=3 == registry.ticks=3 == seller_bal=300000`) and the
+  attack suite rejected **by the chain itself**, with its own error selectors:
+  `0x8b74ea70` (UsedAuth / replay), `0x5cd5d233` (BadSignature / payee forgery),
+  `0x342fa66d` (OverCap / 1.00 USDC against a 0.35 cap).
+- `agent/e2e.py` → local anvil, `docs/DEMO_TRANSCRIPT.txt`, same flow plus the fourth attack
+  (seller receipt-replay → 402) and the seller reconcile. It boots its own chain, so it needs
+  no gas and no faucet.
+
+16 Foundry unit tests cover the same invariants plus the Permit2 branch and permissions.
 
 **HSP integration status (honest):** all 8 mandatory tools are implemented client-side and
 faithfully mocked (exact wire shapes from the Agentic Payment Guide rev 2026-10-30,
@@ -66,23 +74,35 @@ return a Cloudflare 403 because the guide requires the team's egress IP to be al
 by HSP Operations first (our IPv4: 85.190.124.85). Switching from mock to live is a single
 env var (`TICKRAIL_HSP_MODE=real`); no gateway response has been fabricated anywhere.
 
-**Deployment:** the registry deploys to HSK Chain Testnet (133) with `script/deploy_hsk.sh`
-(preflight checks chain id + gas); pending 1 HSK faucet gas (reCAPTCHA-gated). Per the
-organizer rules, mainnet (177) deployment follows for prize claim; the contract is
-chain-agnostic by design.
+**Deployment:** live on **HSK Chain Testnet (chainId 133)**.
+
+| Artifact | Address | Explorer |
+|---|---|---|
+| `MeteredSettlementRegistry` | `0xAD4a75ac13FD1bff4cd54aE1F168E4Dc25ae1501` | verified, source public |
+| deploy tx | `0x04730962c87cfeb4fca04b365b62033e1696ab995cd5044dcb67625009944037` | status 0x1 |
+| EIP-3009 stand-in token | `0xaf50eFc707E40458929D58a67F708B2bC717dD05` | verified, ctor arg `0x85` |
+
+`script/deploy_hsk.sh` reproduces the deploy (preflight: chain id, gas balance, live gas price).
+Per the organizer rules, mainnet (177) deployment follows for prize claim; the registry is
+chain-agnostic by design — the EIP-712 domain is pinned to the *token* chain, so the same
+bytecode audits HSK Chain mainnet USDC without modification.
 
 ## Tech stack
 
-Solidity 0.8.30 (Foundry, via-ir), Python 3.14 (web3.py), HSP Agentic Payment MCP
-(streamable-HTTP JSON-RPC), EIP-3009 / EIP-712 / Permit2, anvil, Circle USDC (Sepolia
-during the hackathon, HSK Chain after).
+Solidity 0.8.30 (Foundry, optimizer 200 runs, plain codegen so the explorer verifies it),
+Python 3.14 (web3.py 8), HSP Agentic Payment MCP (streamable-HTTP JSON-RPC), EIP-3009 /
+EIP-712 / Permit2, anvil, Circle USDC (Sepolia during the hackathon, HSK Chain after).
 
 ## Links
 
 - Repo: `<GITHUB_REPO_URL>`  ← fill after push
+- Registry (verified): `https://testnet-explorer.hskchain.net/address/0xAD4a75ac13FD1bff4cd54aE1F168E4Dc25ae1501`
+- Deploy tx: `https://testnet-explorer.hskchain.net/tx/0x04730962c87cfeb4fca04b365b62033e1696ab995cd5044dcb67625009944037`
+- Demo token (verified): `https://testnet-explorer.hskchain.net/address/0xaf50eFc707E40458929D58a67F708B2bC717dD05`
+- Live demo transcript: `docs/TESTNET_TRANSCRIPT.txt` in repo
+- Anvil demo transcript: `docs/DEMO_TRANSCRIPT.txt` in repo
 - SPEC: `docs/SPEC.md` in repo
-- Recorded demo transcript: `docs/DEMO_TRANSCRIPT.txt` in repo
-- Demo video/GIF: `<YOUTUBE_OR_GIF_LINK>`
+- Demo GIF: `docs/tickrail_demo.gif` (rendered from the live testnet transcript)
 
 ## Field-by-field cheatsheet for the DoraHacks form
 

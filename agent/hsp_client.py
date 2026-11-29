@@ -12,6 +12,7 @@ finalize_payment, estimate_fee, submit_payment, query_payment.
 from __future__ import annotations
 import json, os, time, uuid, hashlib
 from dataclasses import dataclass, field
+from typing import Any, Callable
 
 MCP_URL = os.environ.get("HSP_MCP_URL", "https://mcp-qa.hashkeymerchant.com/")
 MODE = os.environ.get("TICKRAIL_HSP_MODE", "mock")  # mock | real
@@ -146,28 +147,27 @@ class MockHsp:
     """
 
     SEPOLIA_USDC = "0x1c7D4B196Cb0C7B01d743Fbc6116a902379C7238"
+    HASHKEY_TESTNET_USDC = "0x8FE3cB719Ee4410E236Cd6b72ab1fCDC06eF53c6"
 
     def __init__(self, chain: str = "sepolia", settle_steps: int = 3,
                  token_address: str | None = None):
         self.chain = chain
         self.settle_steps = settle_steps
-        self.token_address = token_address or self.SEPOLIA_USDC
-        self.broadcaster = None  # optional: fn(order, sig_hex) -> real gateway tx hash
+        self.token_address = token_address or (
+            self.SEPOLIA_USDC if chain == "sepolia" else self.HASHKEY_TESTNET_USDC)
+        self.chain_id = 11155111 if chain == "sepolia" else 133
+        self.broadcaster: "Callable[[Any, str], str] | None" = None  # gateway leg hook
         self.orders: dict[str, _MockOrder] = {}
         self._ticks: dict[str, int] = {}
 
     # -- tool: get_chain_config
     def get_chain_config(self) -> dict:
-        if self.chain == "sepolia":
-            nets = [{"network": "sepolia", "chain_id": 11155111,
-                     "tokens": [{"symbol": "USDC", "address": self.token_address,
-                                 "decimals": 6, "payment_protocol": "eip3009"}],
-                     "contract_address": self.token_address}]
-        else:
-            nets = [{"network": "hashkey-testnet", "chain_id": 133,
-                     "tokens": [{"symbol": "USDC", "address": "0x8FE3cB719Ee4410E236Cd6b72ab1fCDC06eF53c6",
-                                 "decimals": 6, "payment_protocol": "eip3009"}],
-                     "contract_address": "0x8FE3cB719Ee4410E236Cd6b72ab1fCDC06eF53c6"}]
+        net = "sepolia" if self.chain == "sepolia" else "hashkey-testnet"
+        addr = self.token_address
+        nets = [{"network": net, "chain_id": self.chain_id,
+                 "tokens": [{"symbol": "USDC", "address": addr,
+                             "decimals": 6, "payment_protocol": "eip3009"}],
+                 "contract_address": addr}]
         return {"networks": nets, "x402_version": 2,
                 "supported_methods": ["https://www.x402.org/"]}
 
@@ -181,7 +181,7 @@ class MockHsp:
             flow_id="flow_" + uuid.uuid4().hex[:12],
             payment_request_id="pr_" + uuid.uuid4().hex[:12],
             merchant_name=merchant_name, pay_to=pay_to, cart=cart_mandate,
-            network=md.get("network", self.chain), chain_id=int(md.get("chain_id", 11155111)),
+            network=md.get("network", self.chain), chain_id=int(md.get("chain_id", self.chain_id)),
             token=md.get("token_address", self.token_address), decimals=int(md.get("decimals", 6)),
             amount_usd=amount)
         self.orders[o.flow_id] = o

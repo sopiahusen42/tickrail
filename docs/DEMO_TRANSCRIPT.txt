@@ -1,21 +1,21 @@
-OPEN: {'meter_id': 'bc8b17a00760c1b3250f67e61f737c33d95dfe2fb174887e85bb300dd1442695', 'flow_id': 'flow_5f64cac1cee5', 'token': '0x5eb3Bc0a489C5A8288765d2336659EbCA68FCd00', 'chain_id': 11155111, 'decimals': 6}
+OPEN: {'meter_id': 'ec5724cfd385cce06d2ef202c3db54ae82132647e858bb387df67526638224ea', 'flow_id': 'flow_5aa1847dc1ca', 'token': '0x202CCe504e04bEd6fC0521238dDf04Bc9E8E15aB', 'chain_id': 11155111, 'decimals': 6}
 PRE-PAY REQUEST: 402 pay per tick via Tickrail; publish a meter first
-[approve:sign] {"pay_to": "0x9DeC98641c8AD59B772eC629d72D4954Efd79082", "payer": "0x091828530051113AD71C988A776E56ea409c2c65", "token_total_raw": "100000"}
-[approve:submit] {"pay_to": "0x9DeC98641c8AD59B772eC629d72D4954Efd79082", "payer": "0x091828530051113AD71C988A776E56ea409c2c65", "token_total_raw": "100000"}
-TICK 1: {'status': 'settled', 'auth_hash': '155d857830e8ec6bcb033a7adf6137a9d68a854ae2e77fdf35a23567dc0029d7', 'value_raw': 100000, 'gateway_tx': '6dc55380626ee63d8bbf81f9c5f2ec777e4d5d63bc86ed16f1b00bed3349d769', 'ticks': 1, 'spent_raw': 100000}
-PAID REQUEST 1: status=200 body={'asset': 'BTC/USD', 'price': 97159.38, 'ts': 1795962430, 'source': 'tickrail-demo-feed'}
-[approve:sign] {"pay_to": "0x9DeC98641c8AD59B772eC629d72D4954Efd79082", "payer": "0x091828530051113AD71C988A776E56ea409c2c65", "token_total_raw": "100000"}
-[approve:submit] {"pay_to": "0x9DeC98641c8AD59B772eC629d72D4954Efd79082", "payer": "0x091828530051113AD71C988A776E56ea409c2c65", "token_total_raw": "100000"}
-TICK 2: {'status': 'settled', 'auth_hash': 'efaa4f064cebf476ac528a14513739fd3fcbafd8387a535329f94e11b29fba03', 'value_raw': 100000, 'gateway_tx': '7d7c0d600f62491942abc715896df888cd5add8a8c027da31747ae979c6dd3a4', 'ticks': 2, 'spent_raw': 200000}
-PAID REQUEST 2: status=200 body={'asset': 'BTC/USD', 'price': 97159.83, 'ts': 1795962431, 'source': 'tickrail-demo-feed'}
-[approve:sign] {"pay_to": "0x9DeC98641c8AD59B772eC629d72D4954Efd79082", "payer": "0x091828530051113AD71C988A776E56ea409c2c65", "token_total_raw": "100000"}
-[approve:submit] {"pay_to": "0x9DeC98641c8AD59B772eC629d72D4954Efd79082", "payer": "0x091828530051113AD71C988A776E56ea409c2c65", "token_total_raw": "100000"}
-TICK 3: {'status': 'settled', 'auth_hash': 'd398eae0311e388493abf0b7717ad90f08ef98a682e8a055511b17ed9bee69b8', 'value_raw': 100000, 'gateway_tx': 'd3a8a0c3b38ef66c22237a6e60275559c640edc917a289c5d6499225c964603b', 'ticks': 3, 'spent_raw': 300000}
-PAID REQUEST 3: status=200 body={'asset': 'BTC/USD', 'price': 97160.29, 'ts': 1795962433, 'source': 'tickrail-demo-feed'}
+[approve:sign] {"pay_to": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC", "payer": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8", "token_total_raw": "100000"}
+[approve:submit] {"pay_to": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC", "payer": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8", "token_total_raw": "100000"}
+TICK 1: {'status': 'settled', 'auth_hash': '2fc50b76c44cc9e43b73cbfadc350b03ca56aaa8bbf056899e028d081dd89b8b', 'value_raw': 100000, 'gateway_tx': '245344a5befdf15c49ed2e79ea43af741378354ad6ec3746d674c156f050c16d', 'ticks': 1, 'spent_raw': 100000}
+PAID REQUEST 1: status=200 body={'asset': 'BTC/USD', 'price': 97225.89, 'ts': 1795966610, 'source': 'tickrail-demo-feed'}
+[approve:sign] {"pay_to": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC", "payer": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8", "token_total_raw": "100000"}
+[approve:submit] {"pay_to": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC", "payer": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8", "token_total_raw": "100000"}
+TICK 2: {'status': 'settled', 'auth_hash': '7fd6471ad4e06dc124f7b8ee3efcaaa97628a53953e17d1d9bf1159e69a59550', 'value_raw': 100000, 'gateway_tx': '3cb6f4730284aa3644880d0872cfc3bf8e1fd2fbadb749a9a0e8f124ed731a1e', 'ticks': 2, 'spent_raw': 200000}
+PAID REQUEST 2: status=200 body={'asset': 'BTC/USD', 'price': 97226.34, 'ts': 1795966611, 'source': 'tickrail-demo-feed'}
+[approve:sign] {"pay_to": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC", "payer": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8", "token_total_raw": "100000"}
+[approve:submit] {"pay_to": "0x3C44CdDdB6a900fa2b585dd299e03d12FA4293BC", "payer": "0x70997970C51812dc3A010C7d01b50e0d17dc79C8", "token_total_raw": "100000"}
+TICK 3: {'status': 'settled', 'auth_hash': 'd3af16af9a1751fe4e8b456fb1b9ab6224c6ba8e607e7c0be779d77d9577b91d', 'value_raw': 100000, 'gateway_tx': 'bb84ac6ef50a6bec51f12a3b8ac67954443077f2ab378f6c5ffc45f117462bf1', 'ticks': 3, 'spent_raw': 300000}
+PAID REQUEST 3: status=200 body={'asset': 'BTC/USD', 'price': 97226.8, 'ts': 1795966612, 'source': 'tickrail-demo-feed'}
 AUDIT: spent=300000 payer_bal=4700000 seller_bal=300000 OK
 ATTACK cap rejected: ('0x342fa66d', '0x342fa66d')
 ATTACK replay rejected: ('0x8b74ea70', '0x8b74ea70')
 ATTACK wrong-signer rejected: ('0x5cd5d233', '0x5cd5d233')
 SELLER replay claim: 402 this tick was already consumed; pay a new one
-SELLER RECONCILE: {'meter_id': 'bc8b17a00760c1b3250f67e61f737c33d95dfe2fb174887e85bb300dd1442695', 'received_ticks': 3, 'received_raw': 300000, 'delivered_resources': 3, 'consistent': True}
-E2E SUMMARY: {"ticks_settled": 3, "spent_raw": 300000, "cap_raw": 350000, "attacks_blocked": ["over-cap", "replay", "wrong-signer", "seller-claim-replay"], "seller_delivered": 3, "registry": "0x36C02dA8a0983159322a80FFE9F24b1acfF8B570", "usdc": "0x5eb3Bc0a489C5A8288765d2336659EbCA68FCd00", "audit_ok": true}
+SELLER RECONCILE: {'meter_id': 'ec5724cfd385cce06d2ef202c3db54ae82132647e858bb387df67526638224ea', 'received_ticks': 3, 'received_raw': 300000, 'delivered_resources': 3, 'consistent': True}
+E2E SUMMARY: {"ticks_settled": 3, "spent_raw": 300000, "cap_raw": 350000, "attacks_blocked": ["over-cap", "replay", "wrong-signer", "seller-claim-replay"], "seller_delivered": 3, "registry": "0xf4B146FbA71F41E0592668ffbF264F1D186b2Ca8", "usdc": "0x202CCe504e04bEd6fC0521238dDf04Bc9E8E15aB", "audit_ok": true}

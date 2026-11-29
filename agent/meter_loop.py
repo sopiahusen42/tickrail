@@ -68,7 +68,7 @@ class TickSession:
         rx = self.registry.functions.createMeter(
             self.payer.address, self.terms.payee, tok["address"], net["chain_id"],
             "USDC", "2", 0, cap_raw, int(time.time()) + self.terms.expiry_s
-        ).transact()
+        ).transact({"from": self.payer.address})
         self.w3.eth.wait_for_transaction_receipt(rx)
         self.meter_id = self.registry.events.MeterCreated().process_receipt(
             self.w3.eth.wait_for_transaction_receipt(rx))[-1]["args"]["meterId"]
@@ -164,7 +164,7 @@ class TickSession:
             int(m["fromTimestamp"]), int(m["toTimestamp"]), m["mnemonic"], v,
             bytes.fromhex(r[2:]) if r.startswith("0x") else bytes.fromhex(r),
             bytes.fromhex(s[2:]) if s.startswith("0x") else bytes.fromhex(s)
-        ).transact()
+        ).transact({"from": self.payer.address})
         rcpt = self.w3.eth.wait_for_transaction_receipt(tx)
         auth_hash = self.registry.events.TickVerified().process_receipt(rcpt)[-1]["args"]["authHash"]
 
@@ -175,7 +175,7 @@ class TickSession:
             bytes.fromhex(self.flow_id.replace("flow_", "").ljust(64, "0")[:64]),
             bytes.fromhex(self.payment_request_id.replace("pr_", "").ljust(64, "0")[:64]),
             bytes.fromhex(txh[2:].ljust(64, "0")[:64])
-        ).transact()
+        ).transact({"from": self.payer.address})
         self.w3.eth.wait_for_transaction_receipt(stx)
 
         self.ticks_done += 1

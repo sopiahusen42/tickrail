@@ -1,0 +1,40 @@
+NETWORK  HSK Chain Testnet chainId=133 rpc=https://testnet.hsk.xyz
+RELAYER  0xC5F6277689b56d9fe0d76Dd7eBFBec95DF54873C balance=0.090710 HSK
+REGISTRY 0xAD4a75ac13FD1bff4cd54aE1F168E4Dc25ae1501  (deploy tx 0x04730962c87cfeb4fca04b365b62033e1696ab995cd5044dcb67625009944037)
+           https://testnet-explorer.hskchain.net/address/0xAD4a75ac13FD1bff4cd54aE1F168E4Dc25ae1501
+TOKEN    0xaf50eFc707E40458929D58a67F708B2bC717dD05  (EIP-3009 stand-in, EIP-712 domain chainId=133)
+         deploy tx https://testnet-explorer.hskchain.net/tx/d2635a414686120dc3d68822f535da044e6b426768e76f7ba02215ae5f6a7680
+MINT     5.000000 USDC(raw 5000000) -> payer   https://testnet-explorer.hskchain.net/tx/b0ed6aee9d137e8bd980697b906679fba9dc605de26075c6d9576bbd5b158ecf
+
+PRE-PAY REQUEST -> 402 
+OPEN  meter_id=e1f10e96195e316e0471660e1a32259671596c13ed8e4674673183d2aeaf9075
+      hsp flow_id=flow_ffb4a0f30a5d token=0xaf50eFc707E40458929D58a67F708B2bC717dD05 chain=133
+      METERCreated tx: https://testnet-explorer.hskchain.net/tx/<createMeter tx>
+[approve:sign] {"pay_to": "0xe3327D0230f1eFBA04307CEeC0737C25700ea69a", "payer": "0xC5F6277689b56d9fe0d76Dd7eBFBec95DF54873C", "token_total_raw": "100000"}
+[approve:submit] {"pay_to": "0xe3327D0230f1eFBA04307CEeC0737C25700ea69a", "payer": "0xC5F6277689b56d9fe0d76Dd7eBFBec95DF54873C", "token_total_raw": "100000"}
+
+TICK 1: {'status': 'settled', 'auth_hash': '0ae777e8490225e7c27df2d8ed3b04b3ea305ccdd3beb68b8abc59b6d44a7fdc', 'value_raw': 100000, 'gateway_tx': 'd6134d40a96338406c92a945fbcceb0e002992ec5b79b7ede0dd176098f6c3e1', 'ticks': 1, 'spent_raw': 100000}
+PAID REQUEST 1: status=200 body={'asset': 'BTC/USD', 'price': 97242.47, 'ts': 1795966655, 'source': 'tickrail-demo-feed'}
+[approve:sign] {"pay_to": "0xe3327D0230f1eFBA04307CEeC0737C25700ea69a", "payer": "0xC5F6277689b56d9fe0d76Dd7eBFBec95DF54873C", "token_total_raw": "100000"}
+[approve:submit] {"pay_to": "0xe3327D0230f1eFBA04307CEeC0737C25700ea69a", "payer": "0xC5F6277689b56d9fe0d76Dd7eBFBec95DF54873C", "token_total_raw": "100000"}
+
+TICK 2: {'status': 'settled', 'auth_hash': '7a199819de699c16085946e0f6ff5d161f468a70cde8d0c323fc9fd7f2883995', 'value_raw': 100000, 'gateway_tx': 'ee1121667f5b67bf86cc8840503746538d1b21ab84c4bf01650b40785f3f4e40', 'ticks': 2, 'spent_raw': 200000}
+PAID REQUEST 2: status=200 body={'asset': 'BTC/USD', 'price': 97246.88, 'ts': 1795966667, 'source': 'tickrail-demo-feed'}
+[approve:sign] {"pay_to": "0xe3327D0230f1eFBA04307CEeC0737C25700ea69a", "payer": "0xC5F6277689b56d9fe0d76Dd7eBFBec95DF54873C", "token_total_raw": "100000"}
+[approve:submit] {"pay_to": "0xe3327D0230f1eFBA04307CEeC0737C25700ea69a", "payer": "0xC5F6277689b56d9fe0d76Dd7eBFBec95DF54873C", "token_total_raw": "100000"}
+
+TICK 3: {'status': 'settled', 'auth_hash': '00c4bc58b3790d4da9f8bc13a464d71b160d5bb7e341cecd8cf7e3dab9c801b0', 'value_raw': 100000, 'gateway_tx': 'b1d4d4d394c4be67a331af20427dc33644db1afea015c5adabd1554f145fe30e', 'ticks': 3, 'spent_raw': 300000}
+PAID REQUEST 3: status=200 body={'asset': 'BTC/USD', 'price': 97251.36, 'ts': 1795966679, 'source': 'tickrail-demo-feed'}
+
+AUDIT (on-chain)  registry.spent=300000 registry.ticks=3 cap=350000
+                  token events(AuthorizationUsed)=3
+                  payer_bal=4700000 seller_bal=300000  -> OK
+ATTACK replay (verbatim signature reused): rejected by chain with 0x8b74ea70  OK
+ATTACK wrong-signer (payee forges a payer tick): rejected by chain with 0x5cd5d233  OK
+ATTACK over-cap (payer signs 1.00 USDC against 0.35 cap): rejected by chain with 0x342fa66d  OK
+SELLER replay claim -> 402 
+SELLER RECONCILE: {'meter_id': 'e1f10e96195e316e0471660e1a32259671596c13ed8e4674673183d2aeaf9075', 'received_ticks': 3, 'received_raw': 300000, 'delivered_resources': 3, 'consistent': True}
+
+TESTNET E2E SUMMARY: {"chain_id": 133, "rpc": "https://testnet.hsk.xyz", "registry": "0xAD4a75ac13FD1bff4cd54aE1F168E4Dc25ae1501", "registry_deploy_tx": "0x04730962c87cfeb4fca04b365b62033e1696ab995cd5044dcb67625009944037", "token": "0xaf50eFc707E40458929D58a67F708B2bC717dD05", "payer": "0xC5F6277689b56d9fe0d76Dd7eBFBec95DF54873C", "payee": "0xe3327D0230f1eFBA04307CEeC0737C25700ea69a", "ticks_settled": 3, "spent_raw": 300000, "cap_raw": 350000, "tick_txs": ["d6134d40a96338406c92a945fbcceb0e002992ec5b79b7ede0dd176098f6c3e1", "ee1121667f5b67bf86cc8840503746538d1b21ab84c4bf01650b40785f3f4e40", "b1d4d4d394c4be67a331af20427dc33644db1afea015c5adabd1554f145fe30e"], "attacks_blocked": ["replay (verbatim signature reused)", "wrong-signer (payee forges a payer tick)", "over-cap (payer signs 1.00 USDC against 0.35 cap)"], "seller_delivered": 3, "audit_ok": true, "hsp_mode": "mock (live QA requires IP allowlist; see docs/SPEC.md \u00a77)", "explorer": "https://testnet-explorer.hskchain.net/address/0xAD4a75ac13FD1bff4cd54aE1F168E4Dc25ae1501"}
+
+remaining relayer gas: 0.088534 HSK

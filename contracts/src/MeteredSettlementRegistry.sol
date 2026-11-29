@@ -190,8 +190,18 @@ contract MeteredSettlementRegistry {
         authUsed[authHash] = true;
         m.spent += value;
         m.ticks += 1;
+        _recordVerifiedTick(meterId, authHash, m, value, nonce, toTimestamp);
+    }
+
+    /// @dev Kept out of verifyTick's own stack frame: writing the Tick struct and emitting
+    ///      the event in the same scope blows the 16-slot EVM stack limit without via-ir.
+    ///      Compiling clean without an IR pipeline matters here — explorers verify against
+    ///      the settings you shipped, and via-ir verification is not universally supported.
+    function _recordVerifiedTick(bytes32 meterId, bytes32 authHash, Meter storage m,
+                                 uint256 value, uint256 nonce, uint256 toTimestamp) internal {
         ticks[authHash] = Tick({value: value, payeeSeen: m.payee, toTimestamp: toTimestamp,
-                                settled: false, hspFlowId: bytes32(0), paymentRequestId: bytes32(0), gatewayTxHash: bytes32(0)});
+                                settled: false, hspFlowId: bytes32(0), paymentRequestId: bytes32(0),
+                                gatewayTxHash: bytes32(0)});
         emit TickVerified(meterId, authHash, m.payer, m.payee, value, nonce, toTimestamp);
     }
 

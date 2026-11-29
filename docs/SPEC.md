@@ -124,7 +124,11 @@ guarantees the *sequence and semantics*; the live gateway defines *parameter spe
 
 ## 6. Contract notes
 
-- Solidity 0.8.30, via-ir, optimizer(200). `forge test`: **16/16**.
+- Solidity 0.8.30, optimizer(200 runs), **plain codegen — no `via-ir`**. `forge test`: **16/16**.
+  The registry is deliberately written so the 16-slot stack limit is respected without an IR
+  pipeline (`_recordVerifiedTick` takes the struct-write and the event-emit out of
+  `verifyTick`'s frame). This matters: the HSK testnet explorer (Blockscout) rejects
+  standard-json submissions from a `via-ir` build, and only a flattened plain build verifies.
 - Circle-canonical type hash *including* `mnemonic`:
   `TransferWithAuthorization(address from,address to,uint256 value,uint256 nonce,uint256 fromTimestamp,uint256 toTimestamp,string mnemonic)`
 - Permit2 (`PermitTransferFrom` + `TokenPermissions`) digest implemented for the
@@ -142,8 +146,11 @@ guarantees the *sequence and semantics*; the live gateway defines *parameter spe
    all development and the recorded demo run against `MockHsp`; switching to `real`
    is one env var. **No HSP response has been fabricated** — the 403 block is
    reported as-is.
-2. **HSK testnet gas** — faucet (`faucet.hskchain.net`) is reCAPTCHA-gated; deploy
-   script `script/deploy_hsk.sh` is ready, awaiting 1 HSK (testnet 133).
+2. **HSK testnet gas** — ~~faucet reCAPTCHA-gated~~ **DONE**: the team claimed 1 HSK from
+   `faucet.hskchain.net` for the throwaway relayer `0xC5F6277689b56d9fe0d76Dd7eBFBec95DF54873C`.
+   `script/deploy_hsk.sh` deployed the registry to chain 133 and both contracts were verified
+   on `testnet-explorer.hskchain.net` (flattened submission; see §6). Remaining gas after the
+   full live E2E run: ~0.0885 HSK.
 3. **Circle Sepolia USDC** for live payer funding — `faucet.circle.com`, same
    one-time human step.
 4. Deployment target during the hackathon: Ethereum Sepolia is explicitly allowed by

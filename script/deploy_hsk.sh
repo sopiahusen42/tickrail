@@ -8,7 +8,7 @@ RPC="${HSK_RPC:-https://testnet.hsk.xyz}"
 CHAIN_ID="${HSK_CHAIN_ID:-133}"
 PK="${HSK_DEPLOYER_PK:?set HSK_DEPLOYER_PK to the throwaway deployer key}"
 
-cd "$(dirname "$0")/.."
+cd "$(dirname "$0")/../contracts"
 
 echo "[preflight] $RPC chain id:"
 CID=$(curl -s -X POST -H 'Content-Type: application/json' \
@@ -30,8 +30,11 @@ GAS_PRICE=$(curl -s -X POST -H 'Content-Type: application/json' \
   | python3 -c 'import sys,json;print(json.load(sys.stdin)["result"])')
 echo "[deploy] broadcasting with gasPrice=$GAS_PRICE ..."
 
-TX=$(forge create src/MeteredSettlementRegistry.sol:MeteredSettlementRegistry \
-  --rpc-url "$RPC" --private-key "$PK" --legacy --gas-price "$GAS_PRICE" \
-  --json | python3 -c 'import sys,json;print(json.load(sys.stdin)["deployed"]["contractAddress"])')
-echo "[deploy] MeteredSettlementRegistry = $TX"
-echo "[verify]  https://testnet-explorer.hsk.xyz/address/$TX"
+OUT=$(forge create src/MeteredSettlementRegistry.sol:MeteredSettlementRegistry \
+  --rpc-url "$RPC" --private-key "$PK" --legacy --gas-price "$GAS_PRICE" --broadcast)
+echo "$OUT"
+CONTRACT=$(printf '%s\n' "$OUT" | sed -n 's/^Deployed to: *//p' | head -1)
+TXHASH=$(printf '%s\n' "$OUT" | sed -n 's/^Transaction hash: *//p' | head -1)
+echo "[deploy] MeteredSettlementRegistry = $CONTRACT"
+echo "[deploy] tx = $TXHASH"
+echo "[verify]  https://testnet-explorer.hskchain.net/address/$CONTRACT"

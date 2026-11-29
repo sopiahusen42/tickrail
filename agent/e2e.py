@@ -50,9 +50,13 @@ def main():
     reg_rcpt = w3.eth.wait_for_transaction_receipt(reg_tx)
     registry = w3.eth.contract(address=reg_rcpt.contractAddress, abi=abi_reg)
 
-    # payer wallet (throwaway QA key, same pattern the guide prescribes)
-    payer = Account.create()
-    seller = Account.create()
+    # payer wallet (guide §4 pattern: a distinct wallet from the deployer/relayer).
+    # Deterministic anvil accounts 1 & 2 (public test mnemonic — not real credentials),
+    # so `from=` transactions are node-signed and the accounts hold test ETH.
+    ANVIL_MNEMONIC = "test test test test test test test test test test test junk"
+    Account.enable_unaudited_hdwallet_features()
+    payer = Account.from_mnemonic(ANVIL_MNEMONIC, account_path="m/44'/60'/0'/0/1")
+    seller = Account.from_mnemonic(ANVIL_MNEMONIC, account_path="m/44'/60'/0'/0/2")
 
     # fund payer: 5 USDC raw
     mint_tx = usdc.functions.mint(payer.address, 5_000_000).transact({"from": acct})

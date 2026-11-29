@@ -1,0 +1,26 @@
+{
+  "chain_id": 133,
+  "rpc": "https://testnet.hsk.xyz",
+  "registry": "0xAD4a75ac13FD1bff4cd54aE1F168E4Dc25ae1501",
+  "registry_deploy_tx": "0x04730962c87cfeb4fca04b365b62033e1696ab995cd5044dcb67625009944037",
+  "token": "0xaf50eFc707E40458929D58a67F708B2bC717dD05",
+  "payer": "0xC5F6277689b56d9fe0d76Dd7eBFBec95DF54873C",
+  "payee": "0xe3327D0230f1eFBA04307CEeC0737C25700ea69a",
+  "ticks_settled": 3,
+  "spent_raw": 300000,
+  "cap_raw": 350000,
+  "tick_txs": [
+    "d6134d40a96338406c92a945fbcceb0e002992ec5b79b7ede0dd176098f6c3e1",
+    "ee1121667f5b67bf86cc8840503746538d1b21ab84c4bf01650b40785f3f4e40",
+    "b1d4d4d394c4be67a331af20427dc33644db1afea015c5adabd1554f145fe30e"
+  ],
+  "attacks_blocked": [
+    "replay (verbatim signature reused)",
+    "wrong-signer (payee forges a payer tick)",
+    "over-cap (payer signs 1.00 USDC against 0.35 cap)"
+  ],
+  "seller_delivered": 3,
+  "audit_ok": true,
+  "hsp_mode": "mock (live QA requires IP allowlist; see docs/SPEC.md \u00a77)",
+  "explorer": "https://testnet-explorer.hskchain.net/address/0xAD4a75ac13FD1bff4cd54aE1F168E4Dc25ae1501"
+}
