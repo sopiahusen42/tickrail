@@ -154,8 +154,11 @@ guarantees the *sequence and semantics*; the live gateway defines *parameter spe
 3. **Circle Sepolia USDC** for live payer funding — `faucet.circle.com`, same
    one-time human step.
 4. Deployment target during the hackathon: Ethereum Sepolia is explicitly allowed by
-   the organizer's faucet page; winners migrate to HSK Chain mainnet (177) after the
-   event. The registry is chain-agnostic by design (§6, T7).
+   the organizer's faucet page. **Resolved 2026-11-30: the registry is also deployed on
+   HSK Chain mainnet (177)** — `0xe8731741d653c2DD340B0e330356F79a499a397e`, source
+   verified on `hsk.blockscout.com`, same bytecode as testnet (`docs/MAINNET.md`), which
+   satisfies the rule that projects without a mainnet deployment lose demo-selection
+   eligibility. The registry is chain-agnostic by design (§6, T7).
 
 ## 8. Demo assets
 

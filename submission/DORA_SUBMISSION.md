@@ -74,7 +74,8 @@ return a Cloudflare 403 because the guide requires the team's egress IP to be al
 by HSP Operations first (our IPv4: 85.190.124.85). Switching from mock to live is a single
 env var (`TICKRAIL_HSP_MODE=real`); no gateway response has been fabricated anywhere.
 
-**Deployment:** live on **HSK Chain Testnet (chainId 133)**.
+**Deployment:** live on **HSK Chain Mainnet (chainId 177)** and **HSK Chain Testnet (chainId 133)**
+— same bytecode on both; the functional proof (3 settled ticks, 3 blocked attacks) runs on testnet.
 
 | Artifact | Address | Explorer |
 |---|---|---|
@@ -82,15 +83,22 @@ env var (`TICKRAIL_HSP_MODE=real`); no gateway response has been fabricated anyw
 | deploy tx | `0x04730962c87cfeb4fca04b365b62033e1696ab995cd5044dcb67625009944037` | status 0x1 |
 | EIP-3009 stand-in token | `0xaf50eFc707E40458929D58a67F708B2bC717dD05` | verified, ctor arg `0x85` |
 
-`script/deploy_hsk.sh` reproduces the deploy (preflight: chain id, gas balance, live gas price).
-Per the organizer rules, mainnet (177) deployment follows for prize claim —
-`script/deploy_mainnet.sh` is ready and guarded (refuses unless the RPC answers chainId 177,
-requires `CONFIRM=mainnet`, and preflight-reserves 2.2M gas against a measured spend of
-0.98 HSK — registry deploy 1,737,643 gas + 3 settled ticks 231,150 gas, at the live mainnet
-500 gwei; testnet faucet cannot fund it, so the
-deployer needs real HSK). The registry is chain-agnostic by design — the EIP-712 domain is
-pinned to the *token* chain, so the same bytecode audits HSK Chain mainnet USDC without
-modification.
+**MAINNET: DEPLOYED 2026-11-30 (chainId 177) — the organizer's demo-selection gate is met.**
+`MeteredSettlementRegistry` lives at `0xe8731741d653c2DD340B0e330356F79a499a397e`, deploy tx
+`0xc5b337bcb5cb5ebff3176d9218c5a9513d8dc0d9dedc3477ae6745760a91e0af` (status 0x1, gasUsed
+1,737,643 @ 500.001 gwei = 0.8688 HSK ≈ $0.07, block 30,859,335). Its runtime bytecode is
+sha256-identical to the testnet registry (7,790 bytes) and the source published on
+`hsk.blockscout.com` (`Pass - Verified`, 12,368 chars) is byte-identical to `forge flatten` of
+this repo's `contracts/src/MeteredSettlementRegistry.sol` — same Solc 0.8.30, optimizer 200
+runs, plain codegen, evm=osaka. Verification recipe + the IPv6 rate-limit workaround:
+`docs/MAINNET.md`. Settlement token on mainnet: bridged USDT
+`0xF1B50eD67A9e2CC94Ad3c477779E2d4cBfFf9029` (6 decimals, live supply 1,172,851 USDT). The
+registry is chain-agnostic by design — the EIP-712 domain pins the *token* chain, not the
+registry's own — so the same contract audits USDC/USDT on Sepolia, HSK Chain, Base, Arbitrum
+or BSC without a rewrite. `script/deploy_hsk.sh` reproduces the testnet deploy;
+`script/deploy_mainnet.sh` stays guarded for any re-deploy (refuses unless the RPC answers
+chainId 177, requires `CONFIRM=mainnet`, preflight-reserves 2.2M gas against a measured spend
+of 0.98 HSK = deploy 1,737,643 gas + 3 settled ticks 231,150 gas at the live 500 gwei).
 
 ## Tech stack
 
@@ -130,4 +138,4 @@ EIP-712 / Permit2, anvil, Circle USDC (Sepolia during the hackathon, HSK Chain a
 | Is this your first time? | (answer per account) |
 | Repo URL | GitHub link (public) |
 | Demo | transcript + GIF/video link |
-| Mainnet plan | HSK Chain 177 via same registry; token domain already chain-pinned |
+| Mainnet status | **DEPLOYED** on HSK Chain 177: registry `0xe8731741d653c2DD340B0e330356F79a499a397e`, source verified on `hsk.blockscout.com` |
