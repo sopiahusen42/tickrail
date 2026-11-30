@@ -5,7 +5,9 @@
 > **Track 2 · Agent Payments & A2A Settlement** · built on the official **HSP Agentic Payment** MCP.
 > *HSP broadcasts. The chain guarantees.*
 >
-> **Status: LIVE on HSK Chain Testnet (chainId 133).** Registry
+> **Status: LIVE on HSK Chain Mainnet (chainId 177) + Testnet (133).** Mainnet registry
+> `0xe8731741d653c2DD340B0e330356F79a499a397e` (deploy tx `0xc5b337bc…91e0af`, gasUsed
+> 1,737,643 = identical to testnet) → `docs/MAINNET.md`. Testnet registry
 > `0xAD4a75ac13FD1bff4cd54aE1F168E4Dc25ae1501`, demo token `0xaf50eFc707E40458929D58a67F708B2bC717dD05` —
 > both **verified with public source** on the explorer. Three ticks settled on-chain, three attacks
 > rejected by the chain itself, three-way audit reconciled → `docs/TESTNET_TRANSCRIPT.txt`.
@@ -110,13 +112,15 @@ export TICKRAIL_HSP_MODE=real
   `0xAD4a75ac13FD1bff4cd54aE1F168E4Dc25ae1501`, token `0xaf50eFc707E40458929D58a67F708B2bC717dD05`;
   live E2E settled 3 ticks on-chain and blocked 3 attacks (`docs/TESTNET_TRANSCRIPT.txt`).
   `script/deploy_hsk.sh` reproduces the deploy.
-- **HSK Chain Mainnet (177)**: `script/deploy_mainnet.sh` is ready — same bytecode, guarded
-  preflight (refuses unless RPC answers 177, requires `CONFIRM=mainnet`, reserves 2.2M gas
-  = **0.98 HSK measured spend**: the testnet registry deploy used 1,737,643 gas and the 3
-  settled ticks 231,150 gas, at the live mainnet 500 gwei). The testnet faucet is testnet-only,
-  so mainnet needs a funded deployer; per the rules this happens for prize claim. The contract
-  is chain-agnostic — it pins the *token* domain (`tokenChainId`) separately from the registry's
-  own chain, so the same registry audits USDC on Sepolia, HSK Chain, Base, Arbitrum or BSC.
+- **HSK Chain Mainnet (177)**: **DEPLOYED 2026-11-30** — registry
+  `0xe8731741d653c2DD340B0e330356F79a499a397e`, deploy tx
+  `0xc5b337bcb5cb5ebff3176d9218c5a9513d8dc0d9dedc3477ae6745760a91e0af` (status 0x1,
+  gasUsed 1,737,643 @ 500 gwei = 0.8688 HSK ≈ $0.07). Same bytecode as testnet;
+  source verification on `explorer.hsk.xyz` via `script/deploy_mainnet.sh` recipe
+  (`docs/MAINNET.md`). The contract is chain-agnostic — it pins the *token* domain
+  (`tokenChainId`) separately from the registry's own chain, so the same registry
+  audits USDC on Sepolia, HSK Chain, Base, Arbitrum or BSC. Settlement token on
+  mainnet: bridged USDT `0xF1B50eD67A9e2CC94Ad3c477779E2d4cBfFf9029` (6 decimals).
 
 ## Security note
 
