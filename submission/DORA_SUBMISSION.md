@@ -86,7 +86,7 @@ env var (`TICKRAIL_HSP_MODE=real`); no gateway response has been fabricated anyw
 **MAINNET: DEPLOYED 2026-11-30 (chainId 177) — the organizer's demo-selection gate is met.**
 `MeteredSettlementRegistry` lives at `0xe8731741d653c2DD340B0e330356F79a499a397e`, deploy tx
 `0xc5b337bcb5cb5ebff3176d9218c5a9513d8dc0d9dedc3477ae6745760a91e0af` (status 0x1, gasUsed
-1,737,643 @ 500.001 gwei = 0.8688 HSK ≈ $0.07, block 30,859,335). Its runtime bytecode is
+1,737,643 @ 500.001 gwei = 0.8693 HSK ≈ $0.07 (execution 0.8688 + 0.0005 L1 DA fee), block 30,859,335). Its runtime bytecode is
 sha256-identical to the testnet registry (7,790 bytes) and the source published on
 `hsk.blockscout.com` (`Pass - Verified`, 12,368 chars) is byte-identical to `forge flatten` of
 this repo's `contracts/src/MeteredSettlementRegistry.sol` — same Solc 0.8.30, optimizer 200

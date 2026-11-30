@@ -115,8 +115,8 @@ export TICKRAIL_HSP_MODE=real
 - **HSK Chain Mainnet (177)**: **DEPLOYED 2026-11-30** — registry
   `0xe8731741d653c2DD340B0e330356F79a499a397e`, deploy tx
   `0xc5b337bcb5cb5ebff3176d9218c5a9513d8dc0d9dedc3477ae6745760a91e0af` (status 0x1,
-  gasUsed 1,737,643 @ 500 gwei = 0.8688 HSK ≈ $0.07). Same bytecode as testnet;
-  source verification on `hsk.blockscout.com` (recipe in `docs/MAINNET.md`).
+  gasUsed 1,737,643 @ 500 gwei = 0.8693 HSK ≈ $0.07 (execution 0.8688 + 0.0005 L1 DA fee).
+  Same bytecode as testnet; source verification on `hsk.blockscout.com` (recipe in `docs/MAINNET.md`).
   The contract is chain-agnostic — it pins the *token* domain
   (`tokenChainId`) separately from the registry's own chain, so the same registry
   audits USDC on Sepolia, HSK Chain, Base, Arbitrum or BSC. Settlement token on

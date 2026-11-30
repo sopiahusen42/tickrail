@@ -9,7 +9,7 @@
 # Cost, MEASURED 2026-11-30 (not an estimate): registry deploy gasUsed = 1,737,643
 # on testnet 133 (tx 0x04730962...4037, status 0x1); the 3 settled tick txs used
 # 88,454 + 71,342 + 71,354 = 231,150 gas; mainnet 177 live eth_gasPrice = 500.001 gwei.
-#   deploy        1,737,643 gas * 500 gwei = 0.8688 HSK
+#   deploy        1,737,643 gas * 500 gwei = 0.8688 HSK  (+0.0005 L1 DA fee => 0.8693 measured)
 #   +3 settlements  231,150 gas * 500 gwei = 0.1156 HSK
 #   => 1,968,793 gas total               = 0.9844 HSK ~= $0.079 at HSK $0.0801
 #      (CoinGecko hashkey-ecopoints, 2026-11-30). A $5 top-up is ~10x headroom.

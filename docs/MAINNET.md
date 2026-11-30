@@ -9,8 +9,9 @@ compiler settings (Solc 0.8.30, optimizer 200 runs, plain codegen), same
 | Registry | `0xe8731741d653c2DD340B0e330356F79a499a397e` |
 | Deploy tx | `0xc5b337bcb5cb5ebff3176d9218c5a9513d8dc0d9dedc3477ae6745760a91e0af` |
 | Receipt | status 0x1, gasUsed 1,737,643 (= testnet measured, byte-identical), block 30,859,335 |
-| Gas fee | 0.8688 HSK @ 500.001 gwei (~$0.07 at HSK ~$0.08) |
+| Gas fee (measured) | **0.869316112 HSK** total = 0.868823237643 execution (1,737,643 × 500.001 gwei) + 0.000492874357 L1 data-availability (`l1Fee` in the receipt — 177 is an OP-stack chain) ≈ $0.07 |
 | Deployer | `0xC5F6277689b56d9fe0d76Dd7eBFBec95DF54873C` |
+| Funding | top-up 11.384 HSK, tx `0xe329c38eadf2af075804dec2f47a79abfabc5a4caf1e6f37492507f2b6388d30` (block 30,859,291, 2026-11-30T19:08:37Z) — the deployer's only outbound tx is the deploy (nonce 0), so 11.384 − 0.869316112 = **10.514683888 HSK**, matching the live `eth_getBalance` |
 | RPC | `https://mainnet.hsk.xyz` |
 | Explorer | `https://hsk.blockscout.com/address/0xe8731741d653c2DD340B0e330356F79a499a397e` (`explorer.hsk.xyz` 301-redirects here) |
 | Verification | **Pass - Verified** (public source, 12,368 chars flattened) — `checkverifystatus` guid `e8731741d653c2dd340b0e330356f79a499a397e6b0dcdfd` |
