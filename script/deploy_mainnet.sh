@@ -6,7 +6,10 @@
 # deployment (chainId 133) proves the mechanism; this script is the one-command
 # path to mainnet once the deployer wallet holds a little real HSK for gas.
 #
-# Cost estimate at time of writing: ~1.27M gas * ~500 gwei ~= 0.00063 HSK.
+# Cost estimate (measured 2026-11-30: registry deploy gasUsed = 1,737,643 on
+# testnet 133; mainnet 177 live eth_gasPrice = 500 gwei):
+#   deploy ~1.74M gas * 500 gwei = ~0.87 HSK; +3 settlements ~0.30 HSK
+#   => total ~1.17 HSK ~= $0.10 at HSK ~$0.08. A $5 top-up covers 10x headroom.
 #
 # Usage:
 #   export HSK_MAINNET_DEPLOYER_PK=0x...   # wallet with real HSK on mainnet 177
