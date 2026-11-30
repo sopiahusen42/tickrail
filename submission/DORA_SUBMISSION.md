@@ -85,7 +85,9 @@ env var (`TICKRAIL_HSP_MODE=real`); no gateway response has been fabricated anyw
 `script/deploy_hsk.sh` reproduces the deploy (preflight: chain id, gas balance, live gas price).
 Per the organizer rules, mainnet (177) deployment follows for prize claim —
 `script/deploy_mainnet.sh` is ready and guarded (refuses unless the RPC answers chainId 177,
-requires `CONFIRM=mainnet`, est. ~0.00063 HSK gas; testnet faucet cannot fund it, so the
+requires `CONFIRM=mainnet`, and preflight-reserves 2.2M gas against a measured spend of
+0.98 HSK — registry deploy 1,737,643 gas + 3 settled ticks 231,150 gas, at the live mainnet
+500 gwei; testnet faucet cannot fund it, so the
 deployer needs real HSK). The registry is chain-agnostic by design — the EIP-712 domain is
 pinned to the *token* chain, so the same bytecode audits HSK Chain mainnet USDC without
 modification.

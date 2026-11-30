@@ -111,11 +111,12 @@ export TICKRAIL_HSP_MODE=real
   live E2E settled 3 ticks on-chain and blocked 3 attacks (`docs/TESTNET_TRANSCRIPT.txt`).
   `script/deploy_hsk.sh` reproduces the deploy.
 - **HSK Chain Mainnet (177)**: `script/deploy_mainnet.sh` is ready — same bytecode, guarded
-  preflight (refuses unless RPC answers 177, requires `CONFIRM=mainnet`, estimates ~0.00063
-  HSK gas). The testnet faucet is testnet-only, so mainnet needs a funded deployer; per the
-  rules this happens for prize claim. The contract is chain-agnostic — it pins the *token*
-  domain (`tokenChainId`) separately from the registry's own chain, so the same registry
-  audits USDC on Sepolia, HSK Chain, Base, Arbitrum or BSC.
+  preflight (refuses unless RPC answers 177, requires `CONFIRM=mainnet`, reserves 2.2M gas
+  = **0.98 HSK measured spend**: the testnet registry deploy used 1,737,643 gas and the 3
+  settled ticks 231,150 gas, at the live mainnet 500 gwei). The testnet faucet is testnet-only,
+  so mainnet needs a funded deployer; per the rules this happens for prize claim. The contract
+  is chain-agnostic — it pins the *token* domain (`tokenChainId`) separately from the registry's
+  own chain, so the same registry audits USDC on Sepolia, HSK Chain, Base, Arbitrum or BSC.
 
 ## Security note
 
