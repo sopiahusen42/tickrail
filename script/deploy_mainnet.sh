@@ -28,7 +28,7 @@
 set -euo pipefail
 
 RPC="${HSK_RPC:-https://mainnet.hsk.xyz}"
-EXPLORER="https://explorer.hsk.xyz"
+EXPLORER="https://hsk.blockscout.com"   # explorer.hsk.xyz 301-redirects here
 CONFIRM="${CONFIRM:-}"
 
 command -v forge >/dev/null || { echo "forge not found"; exit 1; }
