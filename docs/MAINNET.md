@@ -12,18 +12,32 @@ compiler settings (Solc 0.8.30, optimizer 200 runs, plain codegen), same
 | Gas fee | 0.8688 HSK @ 500.001 gwei (~$0.07 at HSK ~$0.08) |
 | Deployer | `0xC5F6277689b56d9fe0d76Dd7eBFBec95DF54873C` |
 | RPC | `https://mainnet.hsk.xyz` |
-| Explorer | `https://explorer.hsk.xyz/address/0xe8731741d653c2DD340B0e330356F79a499a397e` |
+| Explorer | `https://hsk.blockscout.com/address/0xe8731741d653c2DD340B0e330356F79a499a397e` (`explorer.hsk.xyz` 301-redirects here) |
+| Verification | **Pass - Verified** (public source, 12,368 chars flattened) — `checkverifystatus` guid `e8731741d653c2dd340b0e330356f79a499a397e6b0dcdfd` |
 
-Verification on the Blockscout explorer (source, `--flatten`) is in progress;
-the explorer's free API tier rate-limits `verifysourcecode` submissions. The
-recipe that works once quota resets:
+Recipe that actually worked (foundry's `forge verify-contract` kept hitting the
+explorer's IPv6 rate-limit bucket; the free-tier IPv4 bucket answers fine, and this
+Blockscout only accepts `codeformat=solidity-single-file` on the v1 endpoint):
 
 ```
 cd contracts
-forge verify-contract 0xe8731741d653c2DD340B0e330356F79a499a397e \
-  MeteredSettlementRegistry \
-  --verifier-url 'https://explorer.hsk.xyz/api?' \
-  --etherscan-api-key 'any' --flatten --watch
+forge flatten src/MeteredSettlementRegistry.sol > /tmp/flat_registry.sol
+curl -4 -s -X POST 'https://hsk.blockscout.com/api' \
+  --data-urlencode 'module=contract' \
+  --data-urlencode 'action=verifysourcecode' \
+  --data-urlencode 'codeformat=solidity-single-file' \
+  --data-urlencode 'contractaddress=0xe8731741d653c2DD340B0e330356F79a499a397e' \
+  --data-urlencode 'contractname=MeteredSettlementRegistry' \
+  --data-urlencode 'compilerversion=v0.8.30+commit.73712a01' \
+  --data-urlencode 'sourceCode@/tmp/flat_registry.sol' \
+  --data-urlencode 'optimizationUsed=1' \
+  --data-urlencode 'runs=200' \
+  --data-urlencode 'evmversion=osaka' \
+  --data-urlencode 'licenseType=3' \
+  --data-urlencode 'apikey=any'
+# -> {"message":"OK","result":"<guid>","status":"1"}
+curl -4 -s "https://hsk.blockscout.com/api?module=contract&action=checkverifystatus&guid=<guid>&apikey=any"
+# -> "Pass - Verified"
 ```
 
 ## Why mainnet matters for this hackathon

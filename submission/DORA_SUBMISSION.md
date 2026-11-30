@@ -110,8 +110,8 @@ EIP-712 / Permit2, anvil, Circle USDC (Sepolia during the hackathon, HSK Chain a
 - Deploy tx: `https://testnet-explorer.hskchain.net/tx/0x04730962c87cfeb4fca04b365b62033e1696ab995cd5044dcb67625009944037`
 - Demo token (verified): `https://testnet-explorer.hskchain.net/address/0xaf50eFc707E40458929D58a67F708B2bC717dD05`
 - **MAINNET (chainId 177)**: registry `0xe8731741d653c2DD340B0e330356F79a499a397e` —
-  `https://explorer.hsk.xyz/address/0xe8731741d653c2DD340B0e330356F79a499a397e`,
-  deploy tx `https://explorer.hsk.xyz/tx/0xc5b337bcb5cb5ebff3176d9218c5a9513d8dc0d9dedc3477ae6745760a91e0af`
+  `https://hsk.blockscout.com/address/0xe8731741d653c2DD340B0e330356F79a499a397e`,
+  deploy tx `https://hsk.blockscout.com/tx/0xc5b337bcb5cb5ebff3176d9218c5a9513d8dc0d9dedc3477ae6745760a91e0af`
   (status 0x1, gasUsed 1,737,643 — identical to testnet; same bytecode). Details: `docs/MAINNET.md`
 - Live demo transcript: `docs/TESTNET_TRANSCRIPT.txt` in repo
 - Anvil demo transcript: `docs/DEMO_TRANSCRIPT.txt` in repo
